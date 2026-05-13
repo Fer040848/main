@@ -1,1 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferret Art | Press Kit Oficial - Vinorela de Jamaica</title>
 
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light:   '#fdfbf7',
+                            jamaica: '#722F37',
+                            dark:    '#4a1c22',
+                            text:    '#2c3e50',
+                            accent:  '#D4AF37'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans:  ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ── Base ── */
+        body {
+            background-color: #fdfbf7;
+            color: #2c3e50;
+            scroll-behavior: smooth;
+        }
+
+        /* ── Hero entrance animation ── */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(32px); }
+            to   { opacity: 1; transform: translateY(0);    }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.9s ease both;
+        }
+        .animate-fade-in-up > * { animation: fadeInUp 0.8s ease both; }
+        .animate-fade-in-up > *:nth-child(1) { animation-delay: 0.05s; }
+        .animate-fade-in-up > *:nth-child(2) { animation-delay: 0.15s; }
+        .animate-fade-in-up > *:nth-child(3) { animation-delay: 0.25s; }
+        .animate-fade-in-up > *:nth-child(4) { animation-delay: 0.35s; }
+        .animate-fade-in-up > *:nth-child(5) { animation-delay: 0.45s; }
+
+        /* ── Chart containers ── */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 640px) {
+            .chart-container { height: 250px; max-height: 300px; }
+        }
+
+        /* ── Utilities ── */
+        .glass-panel {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(114,47,55,0.1);
+        }
+        .wine-stain-bg {
+            background-image:
+                radial-gradient(circle at 80% 20%, rgba(114,47,55,0.05) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(114,47,55,0.05) 0%, transparent 40%);
+        }
+
+        /* ── Timeline ── */
+        #timeline-content {
+            transition: opacity 0.3s ease;
+        }
+
+        /* ── Stat counter ── */
+        .stat-card {
+            border-top: 3px solid #722F37;
+        }
+
+        /* ── Mobile menu ── */
+        #mobile-menu {
+            transition: max-height 0.35s ease, opacity 0.35s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+
+        /* ── Accordion arrow ── */
+        .obra-arrow {
+            transition: transform 0.25s ease;
+            display: inline-block;
+        }
+        .obra-arrow.open {
+            transform: rotate(180deg);
+        }
+
+        /* ── No scrollbar ── */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-sans antialiased wine-stain-bg">
+
+    <!-- ═══════════════════════════════════════════
+         NAVEGACIÓN FIJA
+    ════════════════════════════════════════════ -->
+    <nav class="fixed w-full z-50 glass-panel shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <span class="text-3xl">🍷</span>
+                    <span class="font-serif font-bold text-2xl text-brand-dark tracking-wider">FERRET ART</span>
+                </div>
+
+                <!-- Desktop links -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#historia"  class="text-brand-text hover:text-brand-jamaica transition font-semibold">El Artista</a>
+                    <a href="#obra"      class="text-brand-text hover:text-brand-jamaica transition font-semibold">Exposiciones</a>
+                    <a href="#proyecto"  class="text-brand-text hover:text-brand-jamaica transition font-semibold">Proyecto Cultural</a>
+                    <a href="#prensa"    class="text-brand-text hover:text-brand-jamaica transition font-semibold">Prensa</a>
+                    <a href="#contacto"  class="bg-brand-jamaica text-white px-5 py-2 rounded-full font-bold hover:bg-brand-dark transition shadow-lg">Solicitar Colaboración</a>
+                </div>
+
+                <!-- Mobile hamburger -->
+                <button id="menu-toggle" class="md:hidden p-2 rounded-lg text-brand-dark hover:bg-red-50 transition" aria-label="Abrir menú">
+                    <span id="hamburger-icon" class="block text-2xl leading-none">☰</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile dropdown -->
+        <div id="mobile-menu" class="md:hidden border-t border-gray-100 bg-white/95 backdrop-blur">
+            <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-3">
+                <a href="#historia" class="mobile-link py-2 px-4 rounded-lg font-semibold text-brand-text hover:bg-red-50 hover:text-brand-jamaica transition">El Artista</a>
+                <a href="#obra"     class="mobile-link py-2 px-4 rounded-lg font-semibold text-brand-text hover:bg-red-50 hover:text-brand-jamaica transition">Exposiciones</a>
+                <a href="#proyecto" class="mobile-link py-2 px-4 rounded-lg font-semibold text-brand-text hover:bg-red-50 hover:text-brand-jamaica transition">Proyecto Cultural</a>
+                <a href="#prensa"   class="mobile-link py-2 px-4 rounded-lg font-semibold text-brand-text hover:bg-red-50 hover:text-brand-jamaica transition">Prensa</a>
+                <a href="#contacto" class="py-3 px-4 rounded-full bg-brand-jamaica text-white font-bold text-center hover:bg-brand-dark transition">Solicitar Colaboración</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════
+         SECCIÓN 1 · HERO
+    ════════════════════════════════════════════ -->
+    <section class="pt-32 pb-20 px-4 min-h-[90vh] flex flex-col justify-center items-center text-center">
+        <div class="max-w-4xl mx-auto space-y-8 animate-fade-in-up">
+            <h2 class="text-brand-accent font-bold tracking-widest uppercase text-sm md:text-base">
+                Dossier Artístico &amp; Propuesta Institucional
+            </h2>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-brand-dark leading-tight">
+                El Primer Artista en el Mundo en Pintar con
+                <span class="text-brand-jamaica italic">Flor de Jamaica</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-600 max-w-2xl mx-auto font-light leading-relaxed">
+                «Pigmento en copa. Arte efímero en paladar. Pintar el lienzo más luminoso.»
+            </p>
+            <p class="text-base text-gray-500 max-w-3xl mx-auto">
+                Luis Fernando Valdés "Ferret" ha revolucionado la técnica europea de la "Vinorela", creando una variante inédita y vibrante nacida de las tradiciones mexicanas. Este dossier presenta su trayectoria, obra y modelo de difusión cultural.
+            </p>
+            <div class="pt-8 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#proyecto" class="bg-brand-jamaica text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-brand-dark transition shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                    Conocer el Proyecto
+                </a>
+                <a href="#historia" class="bg-white border-2 border-brand-jamaica text-brand-jamaica px-8 py-4 rounded-full font-bold text-lg hover:bg-red-50 transition shadow-md">
+                    Descubrir la Técnica
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECCIÓN 1b · CIFRAS CLAVE
+    ════════════════════════════════════════════ -->
+    <section class="py-14 bg-brand-dark text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="stat-card pt-4 px-4 pb-6 rounded-xl bg-white/5">
+                    <p class="font-serif text-5xl font-bold text-brand-accent">+50</p>
+                    <p class="mt-2 text-sm text-gray-300 font-light">Obras producidas</p>
+                </div>
+                <div class="stat-card pt-4 px-4 pb-6 rounded-xl bg-white/5">
+                    <p class="font-serif text-5xl font-bold text-brand-accent">15</p>
+                    <p class="mt-2 text-sm text-gray-300 font-light">Obras en Museo Morón</p>
+                </div>
+                <div class="stat-card pt-4 px-4 pb-6 rounded-xl bg-white/5">
+                    <p class="font-serif text-5xl font-bold text-brand-accent">1°</p>
+                    <p class="mt-2 text-sm text-gray-300 font-light">Artista mundial con Hibiscus</p>
+                </div>
+                <div class="stat-card pt-4 px-4 pb-6 rounded-xl bg-white/5">
+                    <p class="font-serif text-5xl font-bold text-brand-accent">5+</p>
+                    <p class="mt-2 text-sm text-gray-300 font-light">Años de práctica continua</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECCIÓN 2 · HISTORIA & TÉCNICA
+    ════════════════════════════════════════════ -->
+    <section id="historia" class="py-20 bg-white border-y border-gray-100">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-4xl font-bold text-brand-dark mb-4">De la Pausa a la Innovación</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                    Comprender el contexto de la Vinorela de Jamaica es fundamental para evaluar su valor cultural. Explora la línea de tiempo interactiva para descubrir cómo una pausa global generó una nueva vanguardia artística.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-start">
+
+                <!-- Botones de timeline -->
+                <div class="md:col-span-1 space-y-4 border-l-2 border-brand-jamaica/20 pl-4 py-2">
+                    <button class="timeline-btn active-tl w-full text-left p-4 rounded-lg bg-red-50 border-l-4 border-brand-jamaica font-bold text-brand-dark transition shadow-sm" data-year="1965">
+                        <span class="block text-sm text-brand-jamaica mb-1">1965 · Orígenes</span>
+                        El Artista Autodidacta
+                    </button>
+                    <button class="timeline-btn w-full text-left p-4 rounded-lg hover:bg-red-50 border-l-4 border-transparent hover:border-brand-jamaica/50 transition" data-year="2020">
+                        <span class="block text-sm text-brand-jamaica mb-1">2020 · La Pandemia</span>
+                        El Descubrimiento Casero
+                    </button>
+                    <button class="timeline-btn w-full text-left p-4 rounded-lg hover:bg-red-50 border-l-4 border-transparent hover:border-brand-jamaica/50 transition" data-year="2024">
+                        <span class="block text-sm text-brand-jamaica mb-1">2024 / 2025 · Actualidad</span>
+                        Reconocimiento y Técnica
+                    </button>
+                </div>
+
+                <!-- Contenido dinámico -->
+                <div class="md:col-span-2 glass-panel p-8 rounded-2xl shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 text-9xl opacity-5 select-none">🌺</div>
+                    <div id="timeline-content" class="min-h-[250px] flex flex-col justify-center">
+                        <h3 class="font-serif text-3xl font-bold text-brand-dark mb-4" id="tl-title">El Artista Autodidacta</h3>
+                        <p class="text-gray-700 text-lg leading-relaxed mb-4" id="tl-text">
+                            Luis Fernando Valdés, nacido el 8 de septiembre de 1965 en Saltillo, Coahuila. Desde temprana edad mostró afición por la pintura, aunque durante su vida adulta se orientó hacia el deporte y la organización de eventos, forjando una disciplina invaluable.
+                        </p>
+                        <div class="flex items-center gap-2 text-brand-jamaica font-semibold" id="tl-icon">
+                            <span>🎨</span> Raíces en Coahuila
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECCIÓN 3 · OBRA Y EXPOSICIONES
+    ════════════════════════════════════════════ -->
+    <section id="obra" class="py-20 bg-brand-light">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl font-bold text-brand-dark mb-4">Magnitud de la Obra: Museo Morón</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto text-lg">
+                    Esta sección evidencia la capacidad de producción formal de Ferret Art. La reciente exposición en el Museo Morón demuestra que la Vinorela de Jamaica domina el gran formato con una colección robusta y temática.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+                <!-- Gráfica de Dimensiones -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
+                    <h3 class="text-xl font-bold text-brand-dark text-center mb-2">Análisis de Formatos en Exposición</h3>
+                    <p class="text-sm text-gray-500 text-center mb-6">Distribución por tamaño (cm) de las 15 obras presentadas.</p>
+                    <div class="chart-container">
+                        <canvas id="dimensionesChart"></canvas>
+                    </div>
+                    <p class="mt-6 text-sm text-gray-600 bg-red-50 p-4 rounded-lg border-l-4 border-brand-jamaica">
+                        <strong>Impacto Curatorial:</strong> El 86% de la colección se consolidó en formatos mayores (70×50 cm), exigiendo un dominio técnico superior sobre la fermentación y sedimentación de la borra de jamaica sobre el lienzo.
+                    </p>
+                </div>
+
+                <!-- Catálogo Completo (Acordeón) -->
+                <div class="space-y-3">
+                    <h3 class="font-serif text-2xl font-bold text-brand-dark mb-4">Catálogo Completo · 15 Obras</h3>
+                    <p class="text-sm text-gray-500 mb-4">Haz clic en cada obra para ver su descripción curatorial.</p>
+
+                    <!-- Obras generadas dinámicamente por JS -->
+                    <div id="obras-list" class="space-y-3"></div>
+
+                    <button class="w-full mt-4 border-2 border-brand-jamaica text-brand-jamaica py-3 rounded-xl font-bold hover:bg-brand-jamaica hover:text-white transition flex items-center justify-center gap-2">
+                        <span>📄</span> Solicitar Cédulas Completas (PDF)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECCIÓN 4 · PROYECTO CULTURAL
+    ════════════════════════════════════════════ -->
+    <section id="proyecto" class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="bg-brand-accent/20 text-brand-dark px-4 py-1 rounded-full text-sm font-bold tracking-wider mb-4 inline-block">PLAN DE NEGOCIO &amp; RETORNO CULTURAL</span>
+                <h2 class="font-serif text-4xl font-bold text-brand-dark mb-4">El Taller «Vinorela de Jamaica»</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto text-lg">
+                    Buscamos financiamiento y espacios institucionales (como la Feria de la Uva en Parras) para democratizar esta técnica. Este proyecto presenta un modelo "Sip and Paint" premium, diseñado para activar espacios culturales, generar turismo y crear una experiencia educativa inmersiva.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+
+                <!-- Desglose del Kit -->
+                <div>
+                    <h3 class="text-2xl font-bold text-brand-dark mb-6 flex items-center gap-3">
+                        <span class="text-3xl">📦</span> El Paquete de Experiencia
+                    </h3>
+                    <p class="mb-6 text-gray-600">
+                        El apoyo solicitado permitirá subsidiar kits de calidad profesional para los asistentes, asegurando un estándar de excelencia replicable a nivel nacional.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4 p-4 glass-panel rounded-xl">
+                            <div class="text-2xl mt-1">🖼️</div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Soporte de Calidad</h4>
+                                <p class="text-sm text-gray-600">Lienzo (20×30 cm) o papel acuarela 300g para obra permanente.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 glass-panel rounded-xl">
+                            <div class="text-2xl mt-1">🖌️</div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Kit Herramientas</h4>
+                                <p class="text-sm text-gray-600">Set de 3 pinceles, paleta de loza blanca y recipiente de vidrio estabilizado.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 glass-panel rounded-xl border-l-4 border-brand-jamaica">
+                            <div class="text-2xl mt-1">🌺</div>
+                            <div>
+                                <h4 class="font-bold text-brand-jamaica">Pigmento Ferret Art · Estrella</h4>
+                                <p class="text-sm text-gray-600">Borra de vino de jamaica preparada y curada, lista para aplicación directa sobre lienzo.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 glass-panel rounded-xl">
+                            <div class="text-2xl mt-1">🎽</div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Branding &amp; Logística</h4>
+                                <p class="text-sm text-gray-600">Delantal impreso como souvenir, material de apoyo pedagógico y montaje del espacio.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 glass-panel rounded-xl">
+                            <div class="text-2xl mt-1">🎓</div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Guía Técnica Exclusiva</h4>
+                                <p class="text-sm text-gray-600">Folleto impreso con el proceso de fermentación, dilución y fijación del pigmento de jamaica.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Gráfica de Presupuesto -->
+                <div class="bg-brand-light p-8 rounded-3xl shadow-inner border border-gray-200 flex flex-col justify-center">
+                    <h3 class="text-xl font-bold text-brand-dark text-center mb-2">Proyección de Asignación de Recursos</h3>
+                    <p class="text-sm text-gray-500 text-center mb-6">Cómo se distribuirá el apoyo económico/institucional solicitado por evento.</p>
+                    <div class="chart-container">
+                        <canvas id="presupuestoChart"></canvas>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <button class="bg-brand-dark text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-brand-jamaica transition">
+                            📊 Descargar Plan Financiero Detallado
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECCIÓN 5 · PRENSA & RECONOCIMIENTOS
+    ════════════════════════════════════════════ -->
+    <section id="prensa" class="py-20 bg-brand-light border-t border-gray-100">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-14">
+                <h2 class="font-serif text-4xl font-bold text-brand-dark mb-4">Prensa &amp; Reconocimientos</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                    La obra de Ferret ha trascendido fronteras regionales y comenzado a resonar en medios culturales y espacios museísticos especializados.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-14">
+                <!-- Card de Prensa 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-md border border-gray-100 flex flex-col gap-4">
+                    <div class="text-4xl">🏛️</div>
+                    <h4 class="font-bold text-xl text-brand-dark">Museo Morón · 2025</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Invitación oficial para presentar 15 obras en gran formato, convirtiéndose en la primera exposición individual dedicada exclusivamente a la técnica de la Vinorela de Jamaica.
+                    </p>
+                    <span class="mt-auto inline-block text-xs font-bold tracking-wider text-brand-jamaica uppercase">Exposición Individual</span>
+                </div>
+
+                <!-- Card de Prensa 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-md border border-gray-100 flex flex-col gap-4">
+                    <div class="text-4xl">📰</div>
+                    <h4 class="font-bold text-xl text-brand-dark">Cobertura Regional · 2024</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Medios culturales del noreste de México documentaron el surgimiento de la Vinorela de Jamaica como técnica emergente, destacando a Ferret como su único exponente mundial.
+                    </p>
+                    <span class="mt-auto inline-block text-xs font-bold tracking-wider text-brand-jamaica uppercase">Medios Impresos &amp; Digitales</span>
+                </div>
+
+                <!-- Card de Prensa 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-md border border-gray-100 flex flex-col gap-4">
+                    <div class="text-4xl">🎙️</div>
+                    <h4 class="font-bold text-xl text-brand-dark">Talleres &amp; Demostraciones</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Ponencias en espacios culturales de Saltillo y Coahuila. Participación en ferias artesanales vinculadas a la cultura del mezcal y las bebidas tradicionales mexicanas.
+                    </p>
+                    <span class="mt-auto inline-block text-xs font-bold tracking-wider text-brand-jamaica uppercase">Difusión Cultural</span>
+                </div>
+            </div>
+
+            <!-- Cita destacada -->
+            <blockquote class="relative max-w-3xl mx-auto text-center">
+                <div class="text-8xl text-brand-jamaica/10 font-serif absolute -top-6 left-0 select-none">"</div>
+                <p class="font-serif text-2xl md:text-3xl italic text-brand-dark leading-relaxed px-8">
+                    La borra de jamaica no es un residuo — es el pigmento más antiguo y más vivo que jamás haya tocado un lienzo.
+                </p>
+                <footer class="mt-6 text-brand-jamaica font-semibold">— Luis Fernando Valdés, "Ferret"</footer>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECCIÓN 6 · CONTACTO
+    ════════════════════════════════════════════ -->
+    <section id="contacto" class="py-24 bg-brand-dark text-white text-center relative overflow-hidden">
+        <!-- Decoración de fondo -->
+        <div class="absolute inset-0 opacity-5 pointer-events-none select-none">
+            <div class="absolute -left-20 top-20 text-[20rem]">🍷</div>
+            <div class="absolute -right-20 bottom-0 text-[20rem]">🎨</div>
+        </div>
+
+        <div class="max-w-3xl mx-auto px-4 relative z-10">
+            <h2 class="font-serif text-5xl font-bold mb-6">Llevemos la Vinorela a su Institución</h2>
+            <p class="text-xl text-gray-300 font-light mb-12">
+                "Ferret ofrece no solo su obra única, sino también su entusiasmo por compartir conocimiento a través de talleres, demostraciones y eventos educativos que enriquezcan a la comunidad."
+            </p>
+
+            <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 mb-10">
+                <h3 class="text-2xl font-bold text-brand-accent mb-6">Contacto Directo</h3>
+                <div class="space-y-4 text-lg">
+                    <p class="flex items-center justify-center gap-3">
+                        <span>👤</span>
+                        <strong>Artista:</strong> Luis Fernando Valdés "Ferret"
+                    </p>
+                    <p class="flex items-center justify-center gap-3">
+                        <span>📍</span>
+                        <strong>Ubicación base:</strong> Saltillo, Coahuila, México
+                    </p>
+                    <p class="flex items-center justify-center gap-3">
+                        <span>✉️</span>
+                        <strong>Email Propuestas:</strong>
+                        <a href="mailto:ferret.art@correo.mx" class="hover:text-brand-accent underline">ferret.art@correo.mx</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#" class="flex items-center gap-2 bg-white text-brand-dark px-6 py-3 rounded-full font-bold hover:bg-gray-100 transition">
+                    <span>📷</span> Instagram @ferret.art
+                </a>
+                <a href="#" class="flex items-center gap-2 bg-white text-brand-dark px-6 py-3 rounded-full font-bold hover:bg-gray-100 transition">
+                    <span>📘</span> Facebook Ferret Art
+                </a>
+                <a href="mailto:ferret.art@correo.mx" class="flex items-center gap-2 bg-brand-accent text-brand-dark px-6 py-3 rounded-full font-bold hover:brightness-110 transition">
+                    <span>✉️</span> Enviar Propuesta
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black text-gray-500 text-center py-6 text-sm">
+        <p>&copy; 2026 Ferret Art &mdash; Press Kit para gestión de becas y exposiciones. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════
+         JAVASCRIPT
+    ════════════════════════════════════════════ -->
+    <script>
+    // ── 1. Mobile menu toggle ──
+    const menuToggle   = document.getElementById('menu-toggle');
+    const mobileMenu   = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+
+    menuToggle.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        hamburgerIcon.textContent = isOpen ? '✕' : '☰';
+    });
+
+    // Close mobile menu when any link is clicked
+    document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            hamburgerIcon.textContent = '☰';
+        });
+    });
+
+
+    // ── 2. Timeline interactivo ──
+    const timelineData = {
+        "1965": {
+            title: "El Artista Autodidacta",
+            text:  "Luis Fernando Valdés, nacido el 8 de septiembre de 1965 en Saltillo, Coahuila. Desde temprana edad mostró afición por la pintura, aunque durante su vida adulta se orientó hacia el deporte y la organización de eventos, forjando una disciplina invaluable que aplicaría más tarde al arte.",
+            icon:  "🎨 Raíces en Coahuila"
+        },
+        "2020": {
+            title: "La Pandemia: El Descubrimiento",
+            text:  "Al verse forzado a pausar sus actividades, comenzó a producir vino artesanal a base de flor de jamaica. Este experimento casero lo llevó a descubrir la técnica europea de la pintura con vino, decidiendo adaptarla a su contexto cultural y al pigmento del Hibiscus sabdariffa.",
+            icon:  "🍷 Innovación en aislamiento"
+        },
+        "2024": {
+            title: "El Primer Creador Mundial",
+            text:  "Ferret perfeccionó su método usando el sedimento de la fermentación de la jamaica como pigmento principal. Se convirtió en el primer artista en el mundo en pintar con vino de Hibiscus sabdariffa, recibiendo invitaciones para exhibir en el Museo Morón e impartir talleres a nivel nacional.",
+            icon:  "🏛️ Reconocimiento Institucional"
+        }
+    };
+
+    const timelineBtns  = document.querySelectorAll('.timeline-btn');
+    const tlTitle       = document.getElementById('tl-title');
+    const tlText        = document.getElementById('tl-text');
+    const tlIcon        = document.getElementById('tl-icon');
+    const contentDiv    = document.getElementById('timeline-content');
+
+    timelineBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            timelineBtns.forEach(b => {
+                b.classList.remove('bg-red-50', 'border-brand-jamaica', 'active-tl');
+                b.classList.add('border-transparent');
+            });
+            this.classList.add('bg-red-50', 'border-brand-jamaica', 'active-tl');
+            this.classList.remove('border-transparent');
+
+            const data = timelineData[this.dataset.year];
+            contentDiv.style.opacity = '0';
+            setTimeout(() => {
+                tlTitle.textContent     = data.title;
+                tlText.textContent      = data.text;
+                const parts             = data.icon.split(' ');
+                tlIcon.innerHTML        = `<span>${parts[0]}</span> ${parts.slice(1).join(' ')}`;
+                contentDiv.style.opacity = '1';
+            }, 300);
+        });
+    });
+
+
+    // ── 3. Catálogo de obras (15 obras completas) ──
+    const obras = [
+        { titulo: "La Joven de la Copa y la Perla",    dims: "70×50 cm", desc: "Reinterpretación de la joven de la perla de Vermeer utilizando los intensos tonos burdeos y escarlatas propios del sedimento de la flor de jamaica. La borra crea un sfumato orgánico imposible de imitar con pigmentos convencionales." },
+        { titulo: "Gioconda en Cata",                   dims: "70×50 cm", desc: "Fusión del ícono renacentista con la cultura vitivinícola. Demuestra el control de luces y sombras (claroscuro) que permite la técnica orgánica; la sonrisa enigmática emerge de capas de borra diluida y seca." },
+        { titulo: "Viejo Guitarrista Bohemio",          dims: "70×50 cm", desc: "Evocación de la etapa azul de Picasso mediante la melancólica gama de la jamaica concentrada. La textura granulada de la borra añade profundidad táctil y emocional al lienzo." },
+        { titulo: "Venus de los Vinos",                 dims: "70×50 cm", desc: "La diosa mitológica emerge de una copa de vino de jamaica. Celebra la feminidad y los ciclos naturales de la fermentación, con veladuras que van del rosa al carmesí profundo." },
+        { titulo: "El Caballero de la Borra",           dims: "70×50 cm", desc: "Retrato caballeresco de factura renacentista donde la armadura está sugerida con trazos secos de pigmento granulado, logrando una textura metálica única con medios 100% orgánicos." },
+        { titulo: "Retrato de Mujer con Hibiscus",      dims: "70×50 cm", desc: "Figura femenina enmarcada por flores de Hibiscus sabdariffa en plena floración. Celebra el origen botánico del pigmento y establece un diálogo visual entre modelo y materia prima." },
+        { titulo: "Las Tres Gracias en la Vendimia",    dims: "70×50 cm", desc: "Trío clásico reinterpretado en el contexto de la cosecha y la fermentación. La paleta cálida y el movimiento fluido de las figuras se logran con capas superpuestas de borra fresca y curada." },
+        { titulo: "Bacante con Copa de Jamaica",        dims: "70×50 cm", desc: "Celebración dionisíaca filtrada por la tradición mexicana. Los rojos vibrantes y la energía expresiva de la figura se obtienen aplicando el pigmento con técnica gestual y secado controlado." },
+        { titulo: "Autorretrato con Pigmento",          dims: "70×50 cm", desc: "Obra introspectiva en la que el artista se retrata con los utensilios y el pigmento que definen su técnica. Declaración de identidad y manifiesto visual de la Vinorela de Jamaica." },
+        { titulo: "La Última Cata",                     dims: "70×50 cm", desc: "Escena íntima de degustación que rinde homenaje a la cultura enológica artesanal. La atmósfera crepuscular se construye con veladuras sucesivas de pigmento muy diluido sobre fondo seco." },
+        { titulo: "Desnudo en Carmesí",                 dims: "70×50 cm", desc: "Figura académica donde la monocromía del carmesí intensifica la anatomía y la emoción. Demuestra que la limitación de paleta propia de la jamaica se convierte en una ventaja expresiva." },
+        { titulo: "El Sommelier",                       dims: "70×50 cm", desc: "Homenaje al oficio de la cata y al rigor sensorial. El personaje examina una copa de jamaica con la misma reverencia con que el artista estudia el pigmento antes de aplicarlo al lienzo." },
+        { titulo: "Maternidad en Burdeos",              dims: "70×50 cm", desc: "Composición serena y contenida que evoca la tradición de las Madonnas renacentistas, resignificada con el burdeos profundo del vino de jamaica como metáfora de vida y nutrición." },
+        { titulo: "Composición Floral II",              dims: "60×50 cm", desc: "Bodegón floral de carácter holandés adaptado al clima árido del norte de México. El juego de luz natural queda capturado mediante transparencias sucesivas del pigmento de Hibiscus." },
+        { titulo: "Boceto para Vendimia",               dims: "40×30 cm", desc: "Estudio preparatorio de pequeño formato que anticipa el ciclo «Vendimia en Jamaica» actualmente en producción. Muestra la espontaneidad y el proceso de ideación del artista en su etapa más cruda." }
+    ];
+
+    const obrasList = document.getElementById('obras-list');
+
+    obras.forEach((obra, i) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'border border-gray-200 rounded-xl overflow-hidden bg-white';
+        wrapper.innerHTML = `
+            <button class="obra-toggle w-full px-5 py-4 flex justify-between items-center hover:bg-gray-50 transition text-left gap-3">
+                <span class="font-bold text-base text-brand-dark leading-snug">${i + 1}. ${obra.titulo}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-xs text-brand-jamaica font-semibold bg-red-50 px-2 py-1 rounded-full whitespace-nowrap">${obra.dims}</span>
+                    <span class="obra-arrow text-gray-400 text-sm">▼</span>
+                </div>
+            </button>
+            <div class="obra-content hidden px-5 py-4 bg-gray-50 border-t border-gray-100">
+                <p class="text-gray-600 text-sm leading-relaxed">${obra.desc}</p>
+            </div>
+        `;
+        obrasList.appendChild(wrapper);
+    });
+
+    // Accordion logic
+    obrasList.addEventListener('click', e => {
+        const btn = e.target.closest('.obra-toggle');
+        if (!btn) return;
+        const content = btn.nextElementSibling;
+        const arrow   = btn.querySelector('.obra-arrow');
+        const isOpen  = !content.classList.contains('hidden');
+
+        // Close all
+        obrasList.querySelectorAll('.obra-content').forEach(c => c.classList.add('hidden'));
+        obrasList.querySelectorAll('.obra-arrow').forEach(a => a.classList.remove('open'));
+
+        if (!isOpen) {
+            content.classList.remove('hidden');
+            arrow.classList.add('open');
+        }
+    });
+
+
+    // ── 4. Charts ──
+    document.addEventListener('DOMContentLoaded', () => {
+        Chart.defaults.font.family    = "'Lato', sans-serif";
+        Chart.defaults.color          = '#2c3e50';
+        Chart.defaults.maintainAspectRatio = false;
+
+        // Chart 1 — Doughnut: distribución de formatos
+        new Chart(document.getElementById('dimensionesChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Gran Formato (70×50 / 50×70)', 'Formato Medio (60×50)', 'Formato Pequeño (40×30)'],
+                datasets: [{
+                    data: [13, 1, 1],
+                    backgroundColor: ['#722F37', '#4a1c22', '#D4AF37'],
+                    borderWidth: 0,
+                    hoverOffset: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ` ${ctx.label}: ${ctx.raw} obras`
+                        }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+
+        // Chart 2 — Horizontal bar: distribución presupuestaria
+        new Chart(document.getElementById('presupuestoChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Materiales & Kit Premium', 'Logística & Montaje', 'Difusión (Mkt Cultural)', 'Honorarios Artísticos'],
+                datasets: [{
+                    label: '% de Asignación',
+                    data: [45, 25, 15, 15],
+                    backgroundColor: ['#722F37', '#4a1c22', '#D4AF37', '#8b4049'],
+                    borderRadius: 6,
+                    barPercentage: 0.65
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { display: false },
+                        ticks: { callback: v => v + '%' }
+                    },
+                    y: { grid: { display: false } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ` Asignación: ${ctx.raw}%`
+                        }
+                    }
+                }
+            }
+        });
+    });
+    </script>
+</body>
+</html>
